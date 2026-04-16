@@ -1,0 +1,95 @@
+# This configuration was generated with the setup-qlty-toml skill.
+# For reference: https://docs.qlty.sh/qlty-toml
+config_version = "0"
+
+exclude_patterns = [
+  "*_min.*",
+  "*-min.*",
+  "*.min.*",
+  "**/.yarn/**",
+  "**/*.d.ts",
+  "**/bower_components/**",
+  "**/build/**",
+  "**/deps/**",
+  "**/dist/**",
+  "**/extern/**",
+  "**/external/**",
+  "**/generated/**",
+  "**/Godeps/**",
+  "**/node_modules/**",
+  "**/protos/**",
+  "**/target/**",
+  "**/vendor/**",
+]
+
+test_patterns = [
+  "**/test/**",
+  "**/spec/**",
+  "**/*.test.*",
+  "**/*.spec.*",
+  "**/*_test.*",
+  "**/*_spec.*",
+  "**/test_*.*",
+  "**/spec_*.*",
+  "**/*Test.java",
+  "**/*Tests.java",
+]
+
+[smells]
+mode = "comment"
+
+[language.java.smells]
+function_complexity.threshold = 20
+
+# REQUIRED — points to the built-in Qlty plugin registry. Do not omit this block.
+[[source]]
+name = "default"
+default = true
+
+# Java static analysis
+[[plugin]]
+name = "radarlint-java"
+mode = "comment"
+
+[[plugin]]
+name = "pmd"
+mode = "monitor"
+
+# Java formatting
+[[plugin]]
+name = "google-java-format"
+mode = "comment"
+
+# GitHub Actions linting
+[[plugin]]
+name = "actionlint"
+mode = "comment"
+
+[[plugin]]
+name = "yamllint"
+mode = "comment"
+
+# Documentation
+[[plugin]]
+name = "markdownlint"
+mode = "comment"
+
+# Security scanners
+[[plugin]]
+name = "trufflehog"
+mode = "block"
+
+[[plugin]]
+name = "zizmor"
+mode = "block"
+
+[[plugin]]
+name = "osv-scanner"
+mode = "block"
+
+[[plugin]]
+name = "trivy"
+mode = "block"
+drivers = [
+  "config",
+]
