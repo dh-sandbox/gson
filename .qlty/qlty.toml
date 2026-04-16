@@ -93,8 +93,3 @@ mode = "block"
 drivers = [
   "config",
 ]
-
-# Triage: pmd is known to be noisy on first run; keep in monitor until signal is established
-[[triage]]
-plugins = ["pmd"]
-set.mode = "monitor"
